@@ -1,16 +1,21 @@
-# pi-self-agent-poc
+# pi-delegated-agents
 
-Pi extension for **delegated agent orchestration** with blocking specialist agents and a polished live overlay.
+A Pi extension for **blocking delegated agent orchestration**.
 
-## What it does
+It lets Pi route natural-language requests like “spawn an agent”, “run a frontend agent”, or “have backend and infra agents inspect this” into one or more specialist child agents, show live status in a side panel, and wait for results in the same turn.
 
-- adds `run_delegated_agents` as an LLM-callable tool
-- launches one or more child `pi` processes in read-only mode
-- blocks until delegated agents complete
-- stores run state under `.pi/delegated-agents/`
-- shows a delegated-agents widget above the editor
-- adds a Claude/OpenCode/Codex-inspired overlay via `/delegated-agents-overlay` or `Ctrl+Shift+B`
-- intercepts natural language like "spawn an agent" and routes it to the `spawn-agent` skill
+## Features
+
+- blocking delegated execution by default
+- one or more specialist agents in parallel or sequential mode
+- natural-language routing through the `spawn-agent` skill
+- live delegated-agents panel with per-agent status rows
+- per-agent inspector view with live output tail
+- read-only child agent execution
+- file-based status and result transport under `.pi/delegated-agents/`
+- tools for explicit orchestration:
+  - `run_delegated_agents`
+  - `infer_and_run_delegated_agents`
 
 ## Included agents
 
@@ -20,6 +25,37 @@ Pi extension for **delegated agent orchestration** with blocking specialist agen
 - `infra-agent` → Infra Agent
 - `planner-agent` → Planner
 - `reviewer-agent` → Reviewer
+
+## Commands
+
+- `/delegated-agents-overlay`
+- `/delegated-agents-jobs`
+- `/run-agent <agent> <task>`
+
+## Shortcuts
+
+- `Ctrl+Shift+B` — toggle delegated agents panel
+- `Ctrl+Shift+X` — cancel running delegated agents for the current session
+
+## Natural language examples
+
+```txt
+Spawn an agent to inspect this repo.
+Run a frontend agent and backend agent on this architecture plan.
+Have an infra agent inspect the deployment setup.
+```
+
+## Installation
+
+Install it like a normal local Pi extension package.
+
+```bash
+mkdir -p ~/.pi/agent/extensions ~/.pi/agent/skills
+ln -sfn ~/projects/pi-delegated-agents/extensions/pi-delegated-agents ~/.pi/agent/extensions/pi-delegated-agents
+ln -sfn ~/projects/pi-delegated-agents/skills/spawn-agent ~/.pi/agent/skills/spawn-agent
+```
+
+Then run `/reload` inside Pi.
 
 ## Files written
 
@@ -35,26 +71,19 @@ Pi extension for **delegated agent orchestration** with blocking specialist agen
       result.json
 ```
 
-## Commands
+## Development
 
-- `/delegated-agents-overlay`
-- `/delegated-agents-jobs`
-- `/run-agent <agent> <task>`
-
-## Example
-
-```txt
-Run a frontend agent and backend agent on this repo and wait for the results.
-```
-
-Or directly via tool semantics:
-
-```txt
-Use run_delegated_agents with frontend-agent and backend-agent in parallel.
+```bash
+npm install
+npm run check
 ```
 
 ## Notes
 
-- child runs use `pi -p --no-extensions --no-skills --tools read,bash,grep,find,ls`
-- results are expected as structured JSON and aggregated by the parent extension
-- background fire-and-forget is no longer the primary UX; blocking delegated execution is
+- child runs use Pi in read-only mode with `read,bash,grep,find,ls`
+- child progress is surfaced through Pi JSON event-stream parsing and log tailing
+- this project is focused on delegated orchestration UX, not fire-and-forget background jobs
+
+## License
+
+MIT

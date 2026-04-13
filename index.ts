@@ -1,1 +1,1 @@
-export { default } from "./extensions/pi-self-agent-poc/index.ts";
+export { default } from "./extensions/pi-delegated-agents/index.ts";

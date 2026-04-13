@@ -1,7 +1,7 @@
 {
-  "name": "pi-self-agent-poc",
+  "name": "pi-delegated-agents",
   "version": "0.1.0",
-  "description": "Delegated blocking specialist-agent extension for Pi",
+  "description": "Blocking delegated specialist agents for Pi",
   "type": "module",
   "private": false,
   "license": "MIT",
@@ -12,22 +12,33 @@
     "README.md",
     "LICENSE"
   ],
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck"
+  },
   "peerDependencies": {
     "@mariozechner/pi-coding-agent": "*",
     "@mariozechner/pi-tui": "*",
     "@sinclair/typebox": "*"
   },
+  "devDependencies": {
+    "@mariozechner/pi-coding-agent": "*",
+    "@mariozechner/pi-tui": "*",
+    "@sinclair/typebox": "*",
+    "@types/node": "^24.5.2",
+    "typescript": "^5.9.3"
+  },
   "keywords": [
     "pi",
     "pi-package",
-    "subagent",
     "delegated-agents",
-    "blocking",
+    "subagent",
+    "orchestration",
     "extension"
   ],
   "pi": {
     "extensions": [
-      "./extensions/pi-self-agent-poc"
+      "./extensions/pi-delegated-agents"
     ],
     "skills": [
       "./skills"

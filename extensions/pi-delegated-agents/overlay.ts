@@ -286,7 +286,7 @@ export function showDelegatedAgentsOverlay(
       maxHeight: "84%",
       anchor: "right-center",
       offsetX: -1,
-      // @ts-expect-error supported by overlay system; not yet reflected in local typings
+      // @ts-ignore supported by overlay system; local typings may not include it
       nonCapturing: true,
     },
     onHandle: (value) => {

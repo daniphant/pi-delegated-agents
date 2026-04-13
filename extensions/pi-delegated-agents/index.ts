@@ -139,7 +139,7 @@ export default function delegatedAgentsExtension(pi: ExtensionAPI) {
       ctx.ui.notify(buildDelegationAck([{ agent, task }]), "info");
       const result = await runDelegatedAgents({ ctx, agents: [{ agent, task }], sessionId });
       latestRunId = result.runId;
-      ctx.ui.notify(formatDelegatedRunResult(result), result.success ? "success" : "error");
+      ctx.ui.notify(formatDelegatedRunResult(result), result.success ? "info" : "error");
     },
   });
 

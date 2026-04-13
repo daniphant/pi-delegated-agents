@@ -240,7 +240,7 @@ async function run(config: RunnerConfig): Promise<void> {
     appendLogLine(`stderr> ${text.trimEnd()}`);
   });
 
-  const exitCode: number = await new Promise((resolve, reject) => {
+  const exitCode: number = await new Promise<number>((resolve, reject) => {
     child.on("error", reject);
     child.on("close", (code) => resolve(code ?? 1));
   }).catch((error) => {

@@ -1,0 +1,36 @@
+{
+  "name": "pi-self-agent-poc",
+  "version": "0.1.0",
+  "description": "Delegated blocking specialist-agent extension for Pi",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "files": [
+    "extensions",
+    "skills",
+    "agents",
+    "README.md",
+    "LICENSE"
+  ],
+  "peerDependencies": {
+    "@mariozechner/pi-coding-agent": "*",
+    "@mariozechner/pi-tui": "*",
+    "@sinclair/typebox": "*"
+  },
+  "keywords": [
+    "pi",
+    "pi-package",
+    "subagent",
+    "delegated-agents",
+    "blocking",
+    "extension"
+  ],
+  "pi": {
+    "extensions": [
+      "./extensions/pi-self-agent-poc"
+    ],
+    "skills": [
+      "./skills"
+    ]
+  }
+}
